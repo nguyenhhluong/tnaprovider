@@ -29,9 +29,8 @@ export function Contact() {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [emailDraftUrl, setEmailDraftUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (prefillProject) {
@@ -98,6 +97,7 @@ export function Contact() {
     const val = type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
 
     setFormData((prev) => ({ ...prev, [name]: val }));
+    setEmailDraftUrl(null);
 
     const error = validateField(name, val);
     setErrors((prev) => ({ ...prev, [name]: error }));
@@ -110,7 +110,7 @@ export function Contact() {
     setErrors((prev) => ({ ...prev, [name]: error }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
 
@@ -127,39 +127,58 @@ export function Contact() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      setIsSubmitting(true);
       try {
-        const response = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...formData, projectId: projectId || null, source: source || null }),
-        });
+        const serviceLabels: Record<string, string> = {
+          joinery: "Custom Joinery Manufacturing",
+          shopfitting: "Shopfitting & Fitouts",
+          construction: "Commercial Construction",
+          "cabinet-making": "Cabinet Making",
+          design: "Design & Planning",
+        };
+        const budgetLabels: Record<string, string> = {
+          under50k: "Under $50k",
+          "50k-100k": "$50k - $100k",
+          "100k-250k": "$100k - $250k",
+          "250k-500k": "$250k - $500k",
+          "500k+": "$500k+",
+        };
+        const targetDateLabels: Record<string, string> = {
+          asap: "ASAP",
+          "1-3months": "1-3 Months",
+          "3-6months": "3-6 Months",
+          "6months+": "6+ Months",
+        };
+        const callbackTimeLabels: Record<string, string> = {
+          morning: "Morning (8:00 AM - 12:00 PM)",
+          afternoon: "Afternoon (12:00 PM - 5:00 PM)",
+          evening: "Evening (After 5:00 PM)",
+        };
+        const details = [
+          `Name: ${formData.firstName} ${formData.lastName}`,
+          `Email: ${formData.email}`,
+          `Phone: ${formData.phone}`,
+          `Project type: ${serviceLabels[formData.service] || formData.service}`,
+          `Project location: ${formData.location}`,
+          `Budget range: ${budgetLabels[formData.budget] || formData.budget}`,
+          `Target start date: ${targetDateLabels[formData.targetDate] || formData.targetDate}`,
+          `Request a callback: ${formData.requestCallback ? "Yes" : "No"}`,
+          ...(formData.requestCallback
+            ? [`Preferred callback time: ${callbackTimeLabels[formData.callbackTime] || formData.callbackTime}`]
+            : []),
+          ...(prefillProject ? [`Related project: ${prefillProject.title}`] : []),
+          ...(source ? [`Enquiry source: ${source}`] : []),
+          "",
+          "Project details:",
+          formData.message,
+        ].join("\n");
+        const subject = `Quote request - ${formData.firstName} ${formData.lastName}`;
+        const mailtoUrl = `mailto:info@tnaprovider.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
 
-        if (!response.ok) {
-          throw new Error("Server returned an error");
-        }
-
-        setIsSubmitted(true);
-        setFormData({
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          service: "",
-          location: "",
-          budget: "",
-          targetDate: "",
-          message: "",
-          requestCallback: false,
-          callbackTime: "",
-          privacyConsent: false,
-        });
+        setEmailDraftUrl(mailtoUrl);
       } catch {
         setSubmitError(
-          "We couldn't send your message right now. Please call us on 0406 409 668 or email info@tnaprovider.com.au and we'll help you directly."
+          "We couldn't prepare your email draft. Please email info@tnaprovider.com.au or call 0406 409 668. Your form details are still here to copy."
         );
-      } finally {
-        setIsSubmitting(false);
       }
     }
   };
@@ -195,43 +214,42 @@ export function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Contact Form */}
             <div className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
-              {isSubmitted ? (
-                <div className="flex flex-col items-center justify-center text-center py-12 h-full">
-                  <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-3xl font-display font-bold text-brand-dark dark:text-white mb-4">
-                    Request Received
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-8">
-                    Thank you for reaching out. Our team will review your project details and get
-                    back to you shortly.
-                  </p>
-                  <Button onClick={() => setIsSubmitted(false)}>Send Another Message</Button>
-                </div>
-              ) : (
-                <>
-                  <h3 className="text-3xl font-display font-bold text-brand-dark dark:text-white mb-8">
-                    Request a Quote
-                  </h3>
+              <h3 className="text-3xl font-display font-bold text-brand-dark dark:text-white mb-8">
+                Request a Quote
+              </h3>
 
-                  {submitError && (
-                    <div className="mb-6 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg flex items-start gap-3">
-                      <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-                      <div className="text-sm text-amber-800 dark:text-amber-200">
-                        {submitError}
-                      </div>
+              {emailDraftUrl && (
+                <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg" role="status">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
+                    <div className="text-sm text-green-800 dark:text-green-200">
+                      <p className="font-semibold">Your email draft is ready, but has not been sent.</p>
+                      <p className="mt-1">Open the draft and select Send to submit your request. If your email app does not open, email info@tnaprovider.com.au and copy the details from this form.</p>
+                      <a href={emailDraftUrl} className="inline-flex mt-3 font-semibold underline underline-offset-2">
+                        Open Email Draft
+                      </a>
                     </div>
-                  )}
+                  </div>
+                </div>
+              )}
 
-                  {prefillProject && (
+              {submitError && (
+                <div className="mb-6 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg flex items-start gap-3" role="alert">
+                  <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+                  <div className="text-sm text-amber-800 dark:text-amber-200">
+                    {submitError}
+                  </div>
+                </div>
+              )}
+
+              {prefillProject && (
                     <div className="mb-6 p-4 bg-brand-accent/5 border border-brand-accent/20 rounded-lg">
                       <p className="text-sm text-brand-dark dark:text-gray-200">
                         You are inquiring about a project similar to:{" "}
                         <strong>{prefillProject.title}</strong>
                       </p>
                     </div>
-                  )}
+              )}
 
                   <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -583,12 +601,10 @@ export function Contact() {
                       </span>
                     )}
 
-                    <Button type="submit" size="lg" className="w-full mt-2" disabled={isSubmitting}>
-                      {isSubmitting ? "Sending..." : "Submit Request"}
+                    <Button type="submit" size="lg" className="w-full mt-2">
+                      Prepare Email Request
                     </Button>
                   </form>
-                </>
-              )}
             </div>
 
             {/* Contact Details */}
