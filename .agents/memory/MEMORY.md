@@ -1,0 +1,1 @@
+- [Native SQLite runtime mismatch](sqlite-native-runtime.md) — verify prebuilt binary GLIBC requirements when SQLite tests fail despite a successful rebuild.
