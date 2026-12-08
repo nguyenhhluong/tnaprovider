@@ -42,3 +42,7 @@ outputType = "webview"
 deploymentTarget = "static"
 build = ["npm", "run", "build"]
 publicDir = "dist"
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"

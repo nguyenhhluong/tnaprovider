@@ -1,8 +1,8 @@
 {
   "name": "TNA Provider",
   "short_name": "TNA",
-  "description": "Workforce management, timesheet tracking, and business email for TNA Provider",
-  "start_url": "/platform/dashboard",
+  "description": "Commercial construction, bespoke joinery, and shopfitting services for retail, hospitality, and office spaces.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

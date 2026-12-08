@@ -92,7 +92,9 @@ export function Header() {
             <button 
               className={cn("p-2 relative w-10 h-10 flex items-center justify-center", isScrolled ? "text-brand-dark dark:text-white" : "text-white")}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <AnimatePresence mode="wait">
                 {mobileMenuOpen ? (
@@ -133,7 +135,7 @@ export function Header() {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-0 z-40 bg-white dark:bg-brand-darker pt-24 px-6 pb-8 flex flex-col h-screen overflow-y-auto"
           >
-            <nav className="flex flex-col gap-6 mb-8">
+            <nav id="mobile-navigation" className="flex flex-col gap-6 mb-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
