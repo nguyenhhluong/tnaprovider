@@ -22,7 +22,7 @@ export const locations: LocationData[] = [
     heroDescription:
       "Sydney's leading commercial fitout company — delivering premium joinery, shopfitting, and construction across the city.",
     image:
-      "https://images.unsplash.com/photo-1505881502353-a1986f37668a?auto=format&fit=crop&q=80&w=1600",
+      "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&q=80&w=1600",
     suburbs: [
       "Sydney CBD",
       "Surry Hills",

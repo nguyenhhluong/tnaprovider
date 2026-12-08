@@ -138,7 +138,7 @@ At TNA Provider, our workshop fabricates all joinery in-house. This allows us to
     author: "TNA Provider",
     date: "2025-04-10",
     readTime: "7 min read",
-    imageUrl: "https://images.unsplash.com/photo-1580661860138-6a67c3cd98a8?auto=format&fit=crop&q=80&w=1200",
+    imageUrl: "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&q=80&w=1200",
     tags: ["Joinery", "Custom Joinery", "Manufacturing"]
   },
   {

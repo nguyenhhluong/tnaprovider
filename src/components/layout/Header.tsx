@@ -19,6 +19,7 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const isSolidHeader = isScrolled || location.pathname !== "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,7 +38,7 @@ export function Header() {
     <header 
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "bg-white/95 dark:bg-brand-darker/95 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
+        isSolidHeader ? "bg-white/95 dark:bg-brand-darker/95 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
       )}
     >
       <div className="container mx-auto px-4 md:px-8">
@@ -48,8 +49,8 @@ export function Header() {
               <span className="text-white font-display font-bold text-xl tracking-tighter">TNA</span>
             </div>
             <div className="flex flex-col">
-              <span className={cn("font-display font-bold text-xl leading-none tracking-tight", isScrolled ? "text-brand-dark dark:text-white" : "text-white")}>TNA Provider</span>
-              <span className={cn("text-[10px] font-semibold tracking-widest uppercase", isScrolled ? "text-gray-500 dark:text-gray-400" : "text-gray-300 dark:text-gray-400")}>Construction & Joinery</span>
+              <span className={cn("font-display font-bold text-xl leading-none tracking-tight", isSolidHeader ? "text-brand-dark dark:text-white" : "text-white")}>TNA Provider</span>
+              <span className={cn("text-[10px] font-semibold tracking-widest uppercase", isSolidHeader ? "text-gray-500 dark:text-gray-400" : "text-gray-300 dark:text-gray-400")}>Construction & Joinery</span>
             </div>
           </Link>
 
@@ -64,7 +65,7 @@ export function Header() {
                       to={link.path}
                       className={cn(
                         "text-sm font-medium transition-colors hover:text-brand-accent",
-                        isScrolled ? "text-brand-dark dark:text-gray-200" : "text-white",
+                         isSolidHeader ? "text-brand-dark dark:text-gray-200" : "text-white",
                         isActive && "text-brand-accent dark:text-brand-accent"
                       )}
                     >
@@ -76,7 +77,7 @@ export function Header() {
             </ul>
             <div className="flex items-center gap-4 ml-4">
               <ThemeToggle />
-              <a href="tel:0406409668" className={cn("flex items-center gap-2 text-sm font-medium hover:text-brand-accent transition-colors", isScrolled ? "text-brand-dark dark:text-gray-200" : "text-white")}>
+              <a href="tel:0406409668" className={cn("flex items-center gap-2 text-sm font-medium hover:text-brand-accent transition-colors", isSolidHeader ? "text-brand-dark dark:text-gray-200" : "text-white")}>
                 <Phone className="w-4 h-4" />
                 <span>0406 409 668</span>
               </a>
@@ -90,7 +91,7 @@ export function Header() {
           <div className="flex items-center gap-2 lg:hidden z-50">
             <ThemeToggle />
             <button 
-              className={cn("p-2 relative w-10 h-10 flex items-center justify-center", isScrolled ? "text-brand-dark dark:text-white" : "text-white")}
+              className={cn("p-2 relative w-11 h-11 flex items-center justify-center", isSolidHeader ? "text-brand-dark dark:text-white" : "text-white")}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}

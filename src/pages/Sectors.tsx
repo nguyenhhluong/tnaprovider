@@ -37,7 +37,7 @@ const sectors = [
     title: "Education / Specialist",
     icon: GraduationCap,
     description: "Inspiring learning environments and specialist facilities. We deliver robust joinery and construction solutions that withstand heavy daily use.",
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1200"
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1200"
   }
 ];
 
