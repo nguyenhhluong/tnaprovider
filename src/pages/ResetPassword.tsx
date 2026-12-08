@@ -172,7 +172,7 @@ export function ResetPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-12 w-full bg-brand-accent text-white rounded-xl font-semibold hover:bg-brand-accent-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className="h-12 w-full bg-brand-accent text-brand-accent-foreground rounded-xl font-semibold hover:bg-brand-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-hover focus-visible:ring-offset-2 disabled:bg-brand-accent-disabled disabled:hover:bg-brand-accent-disabled disabled:text-white disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Reset Password"}
               </button>

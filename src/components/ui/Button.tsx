@@ -9,10 +9,10 @@ export interface ButtonProps extends HTMLMotionProps<"button"> {
 }
 
 export function Button({ className, variant = "primary", size = "md", asChild = false, children, ...props }: ButtonProps) {
-  const baseStyles = "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:pointer-events-none disabled:opacity-50";
+  const baseStyles = "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-hover focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-brand-accent-disabled disabled:text-white";
   
   const variants: Record<string, string> = {
-    primary: "bg-brand-accent text-white hover:bg-brand-accent-hover shadow-sm",
+    primary: "bg-brand-accent text-brand-accent-foreground hover:bg-brand-accent-hover shadow-sm",
     secondary: "bg-brand-dark dark:bg-gray-800 text-white hover:bg-brand-darker dark:hover:bg-gray-700 shadow-sm",
     outline: "border border-brand-dark dark:border-gray-600 text-brand-dark dark:text-gray-300 hover:bg-brand-gray dark:hover:bg-gray-800",
     ghost: "hover:bg-brand-gray dark:hover:bg-gray-800 text-brand-dark dark:text-gray-300",

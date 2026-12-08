@@ -125,8 +125,8 @@ export function Projects() {
                   className={cn(
                     "px-5 py-2 rounded-full text-sm font-medium transition-all duration-200",
                     activeFilter === filter
-                      ? "bg-brand-dark dark:bg-brand-accent text-white shadow-sm"
-                      : "bg-white dark:bg-gray-900 text-brand-dark dark:text-gray-300 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent border border-gray-200 dark:border-gray-800"
+                      ? "bg-brand-dark text-white dark:bg-brand-accent dark:text-brand-accent-foreground shadow-sm"
+                      : "bg-white dark:bg-gray-900 text-brand-dark dark:text-gray-300 hover:bg-brand-accent hover:text-brand-accent-foreground dark:hover:bg-brand-accent border border-gray-200 dark:border-gray-800"
                   )}
                 >
                   {filter}

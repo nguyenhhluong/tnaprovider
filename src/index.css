@@ -7,7 +7,9 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   
   --color-brand-accent: #E56B2E; /* Deep industrial orange */
-  --color-brand-accent-hover: #C55822;
+  --color-brand-accent-hover: #D65F24;
+  --color-brand-accent-disabled: #B74A16;
+  --color-brand-accent-foreground: #111111;
   --color-brand-dark: #111111;
   --color-brand-darker: #0A0A0A;
   --color-brand-gray: #F5F5F5;

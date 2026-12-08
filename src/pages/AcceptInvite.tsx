@@ -99,7 +99,7 @@ export function AcceptInvite() {
             </div>
             <h1 className="text-2xl font-display font-bold text-brand-dark dark:text-white mb-2">Account Created</h1>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">Your account has been set up. You can now sign in.</p>
-            <Link to="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-brand-accent text-white rounded-xl font-semibold hover:bg-brand-accent-hover transition-colors">
+            <Link to="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-brand-accent text-brand-accent-foreground rounded-xl font-semibold hover:bg-brand-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-hover focus-visible:ring-offset-2 transition-colors">
               Sign In
             </Link>
           </div>
@@ -187,7 +187,7 @@ export function AcceptInvite() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-12 w-full bg-brand-accent text-white rounded-xl font-semibold hover:bg-brand-accent-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className="h-12 w-full bg-brand-accent text-brand-accent-foreground rounded-xl font-semibold hover:bg-brand-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-hover focus-visible:ring-offset-2 disabled:bg-brand-accent-disabled disabled:hover:bg-brand-accent-disabled disabled:text-white disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Accept Invitation"}
               </button>

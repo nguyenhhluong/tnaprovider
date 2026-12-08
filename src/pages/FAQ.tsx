@@ -65,8 +65,8 @@ export function FAQ() {
                 className={cn(
                   "px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200",
                   activeCategory === cat.category
-                    ? "bg-brand-dark dark:bg-brand-accent text-white shadow-sm"
-                    : "bg-white dark:bg-gray-900 text-brand-dark dark:text-gray-300 hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent border border-gray-200 dark:border-gray-800"
+                    ? "bg-brand-dark text-white dark:bg-brand-accent dark:text-brand-accent-foreground shadow-sm"
+                    : "bg-white dark:bg-gray-900 text-brand-dark dark:text-gray-300 hover:bg-brand-accent hover:text-brand-accent-foreground dark:hover:bg-brand-accent border border-gray-200 dark:border-gray-800"
                 )}
               >
                 {cat.category}
@@ -102,7 +102,7 @@ export function FAQ() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="tel:0406409668"
-              className="inline-flex items-center px-8 py-4 bg-brand-accent text-white font-medium rounded-lg hover:bg-brand-accent-hover transition-colors"
+              className="inline-flex items-center px-8 py-4 bg-brand-accent text-brand-accent-foreground font-medium rounded-lg hover:bg-brand-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-hover focus-visible:ring-offset-2 transition-colors"
             >
               Call 0406 409 668
             </a>
